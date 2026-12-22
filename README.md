@@ -1,5 +1,7 @@
 # Zero to AI Agent: 40-Day GenAI Engineer Course
 
+**Live site:** https://dineshej7.github.io/zero-to-ai-agent/ (install it on your phone: Chrome → ⋮ → *Add to Home screen*)
+
 A practice-first course website that works **offline**, on **laptop and phone**, with progress saved on your device and optional automatic sync.
 
 - **Plan:** Day 1 = Wed 23 Dec 2026 → Day 40 = Sun 31 Jan 2027. Weekdays 3 h (1 h watch · 1 h learn · 1 h practice), weekends 5 h.

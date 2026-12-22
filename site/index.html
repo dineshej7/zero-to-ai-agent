@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to AI Agent · 40-Day GenAI Engineer Course</title>
+<meta name="description" content="A 40-day, practice-first GenAI engineering course: Python → LLMs → RAG → agents → production.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Apply the theme before first paint so there's no flash.
+  (function(){ var t = localStorage.getItem("z2a-theme") || "auto";
+    if (t === "auto") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t; })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a href="#/" class="brand"><span class="logo">◆</span> Zero&nbsp;to&nbsp;AI&nbsp;Agent</a>
+  <div class="top-meta">
+    <span id="saveBadge" class="pill" title="Where your progress is saved">…</span>
+    <span id="syncBadge" class="pill" title="Phone/laptop sync status">…</span>
+    <span id="netBadge" class="pill"></span>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch light/dark theme">◐</button>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="side-search"><input id="searchBox" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>
+    <div class="side-links">
+      <a href="#/">🏠 Dashboard</a>
+      <a href="#/revision">🔁 Revision <span id="revCount" class="count"></span></a>
+      <a href="#/interview">🎤 Interview practice</a>
+      <a href="#/projects">🛠 Projects</a>
+      <a href="#/progress">📊 Scores &amp; weak topics</a>
+      <a href="#/bookmarks">🔖 Bookmarks</a>
+      <a href="#/settings">⚙️ Settings, sync &amp; backup</a>
+    </div>
+    <div id="dayNav"></div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="main" tabindex="-1"><p class="muted" style="padding:24px">Loading your course…</p></main>
+</div>
+
+<nav class="bottombar only-mobile" aria-label="Quick navigation">
+  <a href="#/">🏠<span>Home</span></a>
+  <a href="#/continue">▶<span>Continue</span></a>
+  <a href="#/revision">🔁<span>Revise</span></a>
+  <a href="#/interview">🎤<span>Interview</span></a>
+  <a href="#/settings">⚙️<span>More</span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

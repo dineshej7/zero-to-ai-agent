@@ -1,0 +1,16 @@
+{
+  "name": "Zero to AI Agent: 40-Day GenAI Engineer Course",
+  "short_name": "Zero to AI Agent",
+  "description": "Practice-first GenAI engineering course: Python, LLMs, RAG, agents, production.",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f3",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

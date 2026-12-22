@@ -156,6 +156,7 @@ function viewDashboard() {
   </section>` : `<section class="focus-card"><h1>🎉 All 40 days mastered</h1><p>Time for the final mock interview and job applications.</p></section>`}
 
   ${due.length ? `<a class="nudge" href="#/revision/${encodeURIComponent(due[0].id)}">🔁 <span><b>${due.length} quick revision${due.length > 1 ? "s" : ""} due</b> · about ${due.length * 3} min. Do ${due.length > 1 ? "these" : "it"} before today's lesson.</span><span>Start →</span></a>` : ""}
+  ${isIOS() && !isInstalled() && !localStorage.getItem("z2a-hide-install") ? `<a class="nudge" href="#/settings/install">📱 <span><b>Install on your iPhone:</b> Share button <b>⬆</b> → <b>Add to Home Screen</b>. It then opens like an app and works offline.</span><span>How →</span></a>` : ""}
   ${!s.diagnostic ? `<a class="nudge" href="#/diagnostic">🧭 <span><b>Take the 20-minute diagnostic</b> so we know your starting point.</span><span>Start →</span></a>` : ""}
 
   <section class="map"><div class="map-head"><b>Course map</b><span class="tiny muted">${mastered} mastered · hover/tap a dot</span></div>
@@ -612,14 +613,34 @@ function viewSearch(q) {
   setMain(`<h1>Search: “${esc(q)}”</h1>${q.length < 2 ? `<p class="muted">Type at least 2 letters.</p>` : hits.length ? hits.slice(0, 50).map(h => `<div class="card"><a href="${h.href}"><b>${esc(h.title)}</b></a><div class="small muted">${esc(h.snip)}</div></div>`).join("") : `<p class="muted">No results.</p>`}`);
 }
 
+// ----- install helpers -----
+// iPadOS reports itself as a Mac, so also check for a touch screen.
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
 // ----- settings -----
-function viewSettings() {
+function viewSettings(section) {
   const s = S(), cfg = Sync.config(), ses = Sync.session();
   setMain(`<h1>Settings, sync & backup</h1>
   <section class="block"><h2>Appearance & schedule</h2>
     <div class="grid g2"><label>Theme<select id="themeSel"><option value="auto">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label>Course start date (Day 1)<input type="date" id="startDate" value="${s.settings.startDate}"></label></div>
     <p class="small muted">Weekdays: 3 h · weekends: 5 h. Changing the start date moves all the planned dates. Your progress is kept.</p></section>
+
+  <section class="block" id="sec-install"><h2>📱 Install on your phone</h2>
+    ${isInstalled() ? `<p class="callout good">✅ You're using the installed app.</p>` : ""}
+    <div class="grid g2">
+      <div><b>iPhone / iPad</b><ol class="small">
+        <li>Open this site in <b>Safari</b></li>
+        <li>Tap <b>Share</b> (the square with an arrow ⬆, bottom bar; on newer iOS tap <b>⋯</b> first)</li>
+        <li>Scroll down → <b>Add to Home Screen</b> (not listed? tap <b>Edit Actions…</b> at the bottom)</li>
+        <li>Tap <b>Add</b>, then open the course from the ◆ icon</li></ol>
+        <p class="tiny muted">Chrome on iPhone: Share icon at the top right of the address bar → Add to Home Screen.</p></div>
+      <div><b>Android</b><ol class="small"><li>Open in <b>Chrome</b></li><li>Tap <b>⋮</b> (top right)</li><li><b>Add to Home screen</b> / <b>Install app</b></li></ol></div>
+    </div>
+    <div class="callout warn small"><b>iPhone note:</b> the Home Screen app keeps its <b>own</b> progress, separate from the Safari tab. Pick one (the Home Screen app is best) and always use that one. To move progress between devices, use Export/Import below or set up sync.</div>
+    ${isIOS() && !isInstalled() ? `<div class="row"><button class="ghost small" id="hideInstall">Don't show the install reminder on the dashboard</button></div>` : ""}
+  </section>
 
   <section class="block"><h2>Offline use</h2>
     <p>Lessons, quizzes, notes and progress work offline once this site has been opened online. Python labs need a one-time download (about 15–25 MB).</p>
@@ -647,6 +668,8 @@ function viewSettings() {
   <section class="block"><h2>Danger zone</h2>
     <p class="small">Reset deletes all progress <b>on this device</b> (export first!). Synced data in Supabase is not touched.</p>
     <div class="row"><input type="text" id="resetTxt" placeholder='type RESET' style="max-width:180px"><button class="danger" id="resetBtn">Reset all progress</button></div></section>`);
+  $("#hideInstall")?.addEventListener("click", () => { localStorage.setItem("z2a-hide-install", "1"); toast("Reminder hidden"); });
+  if (section === "install") setTimeout(() => $("#sec-install")?.scrollIntoView(), 30);
   $("#themeSel").value = localStorage.getItem("z2a-theme") || "auto";
   $("#themeSel").onchange = (e) => { setTheme(e.target.value); };
   $("#startDate").onchange = (e) => { if (!e.target.value) return; const now = new Date().toISOString(); Store.update(st => ({ ...st, settings: { ...st.settings, u: now, startDate: e.target.value } })); toast("Start date updated"); };
@@ -693,7 +716,7 @@ function route() {
   else if (a === "projects") viewProjects();
   else if (a === "progress") viewProgress();
   else if (a === "bookmarks") viewBookmarks();
-  else if (a === "settings") viewSettings();
+  else if (a === "settings") viewSettings(b);
   else if (a === "search") viewSearch(decodeURIComponent(b || ""));
   else viewNotFound();
   renderSidebar();

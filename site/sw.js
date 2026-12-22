@@ -2,7 +2,7 @@
 // Makes the course work offline:
 //  • course files: served from the cache instantly, refreshed in the background when online
 //  • Pyodide (in-browser Python) from the CDN: cached the first time it's downloaded, then offline forever
-const VERSION = "c24c4ad3f5";
+const VERSION = "30487ad90e";
 const APP_CACHE = `z2a-app-${VERSION}`;
 const PY_CACHE = "z2a-pyodide-314.0.8";
 const ASSETS = [
